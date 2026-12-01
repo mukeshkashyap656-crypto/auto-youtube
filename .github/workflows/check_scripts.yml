@@ -40,5 +40,4 @@ jobs:
           python-version: '3.11'
       - run: pip install -q requests
       - name: Ask GitHub Models
-        env:
         run: python free_ai.py
