@@ -26,7 +26,7 @@ jobs:
           done
 
   test-free-ai:
-    # Haath se chalao (Run workflow): GitHub Models sahara sach mein jawab deta hai ya nahi
+    # Haath se chalao (Run workflow): Backup AI sach mein jawab deta hai ya nahi
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -41,5 +41,6 @@ jobs:
       - run: pip install -q requests
       - name: Ask GitHub Models
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
         run: python free_ai.py
