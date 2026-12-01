@@ -1,0 +1,20 @@
+name: voice-key-test
+on:
+  push:
+    branches: [voice-key-test]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Chaabi jaanch (sirf haan/na)
+        env:
+          T: ${{ secrets.VOICE_REPO_TOKEN }}
+        run: |
+          if [ -z "$T" ]; then echo "RESULT chaabi=nahi_mili"; exit 1; fi
+          code=$(curl -s -o /tmp/l.json -w '%{http_code}' -H "Authorization: Bearer $T" https://api.github.com/repos/mukeshkashyap656-crypto/katha-chitra-awaaz/contents/)
+          n=$(jq '[.[]? | select(.name? // "" | test("\\.(m4a|mp3|wav|ogg|opus|aac)$";"i"))] | length' /tmp/l.json 2>/dev/null || echo 0)
+          echo "RESULT chaabi=mili http=$code recording_files=$n"
+          [ "$code" = "200" ]
