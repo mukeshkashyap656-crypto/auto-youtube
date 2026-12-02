@@ -3,7 +3,7 @@ name: Auto Car Gaming Shorts
 on:
   workflow_dispatch:
   schedule:
-    - cron: '23 7 * * *' # Dopahar 12:53 PM IST start (~1:00 PM IST upload) — owner ka hukm 2 Dec 2026
+    - cron: '23 19 * * *' # Raat 12:53 AM IST start (~1:00 AM IST upload) — owner ka hukm 2 Dec 2026
 
 permissions:
   contents: write
