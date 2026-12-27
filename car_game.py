@@ -90,16 +90,16 @@ def generate_script():
         trend_block = ""
 
     prompt = f"""Today is {time.strftime("%d %B %Y %H:%M")} (Run #{random.randint(1000,9999)}).
-You are a top Indian Supercar & Car Gaming YouTube Shorts creator. Create a super searchable, high-CTR 18-second Hindi Short on: "{c1}" (or "{c1} vs {c2}") with angle: "{angle}".
+You are a top Indian Supercar & Car Gaming YouTube Shorts creator. Create a super searchable, high-CTR 18-second Hindi Short on: \"{c1}\" (or \"{c1} vs {c2}\") with angle: \"{angle}\".
 FORBIDDEN (Already uploaded, NEVER repeat or write similar titles): {past}
 {trend_block}Rules:
-- Do NOT do fake live play-by-play commentary. Deliver mind-blowing facts, Crore prices, comparisons, and gaming secrets!
-- Start immediately with a shocking 2-second hook (NO "Hello doston", NO intro).
+- Do NOT do fake live play-by-play commentary. Deliver mind-breaking facts, Crore prices, comparisons, and gaming secrets!
+- Start immediately with a shocking 2-second hook (NO \"Hello doston\", NO intro).
 - Keep total voiceover 36-44 words in energetic conversational Hindi (Devanagari script).
 - Use today's simple spoken Hindi (the way people talk now), short natural sentences that flow smoothly, no heavy bookish words.
-- Last segment MUST trigger comments ("Aapki dream car kaunsi hai comment karo!").
-- "title" MUST use searchable Hinglish keywords + max 3 hashtags (#supercars #cargaming #shorts).
-- "screen_text" and every "caption" MUST be ONLY English/Hinglish ASCII letters (A-Z, 0-9, ?, !), NO Hindi script, NO emojis.
+- Last segment MUST trigger comments (\"Aapki dream car kaunsi hai comment karo!\").
+- \"title\" MUST use searchable Hinglish keywords + max 3 hashtags (#supercars #cargaming #shorts).
+- \"screen_text\" and every \"caption\" MUST be ONLY English/Hinglish ASCII letters (A-Z, 0-9, ?, !), NO Hindi script, NO emojis.
 - Return ONLY valid JSON:
 {{"title":"Searchable Hinglish title under 60 chars #supercars #shorts","description":"2 line SEO description with #cargaming #gta6 #supercars #shorts","tags":["cargaming","supercars","gta6","supra","shorts"],"search_query":"sports car","screen_text":"3 TO 5 WORDS CAPS HOOK","segments":[{{"voice":"Hindi fact line 1 (6-7 words)","caption":"2-3 WORDS CAPS"}},{{"voice":"Hindi fact line 2 (6-7 words)","caption":"2-3 WORDS CAPS"}},{{"voice":"Hindi fact line 3 (6-7 words)","caption":"2-3 WORDS CAPS"}},{{"voice":"Hindi fact line 4 (6-7 words)","caption":"2-3 WORDS CAPS"}},{{"voice":"Hindi fact line 5 (6-7 words)","caption":"2-3 WORDS CAPS"}},{{"voice":"Hindi CTA line 6 (5-7 words)","caption":"COMMENT YOUR CAR"}}]}}"""
 
@@ -232,7 +232,10 @@ def build_video(data, bg_paths, output_file="car_output.mp4"):
 
     opened_clips = []
     if bg_paths:
-        primary = VideoFileClip(bg_paths[0]).without_audio()
+        try:
+            primary = VideoFileClip(bg_paths[0], audio=False)
+        except Exception:
+            primary = VideoFileClip(bg_paths[0])
         opened_clips.append(primary)
         if primary.duration > 12.0:
             s0 = min(2.0, primary.duration * 0.12)
